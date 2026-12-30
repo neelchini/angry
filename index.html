@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, my favourite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bellefair&family=Borel&family=Chango&family=Fredoka:wght@700&family=Josefin+Slab:wght@600&family=Just+Another+Hand&family=Noto+Sans+Mono:wght@600&family=Leckerli+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page 1: name -->
+  <main class="page page-hello" id="page-hello">
+    <form class="stage" id="name-form" autocomplete="off">
+      <h1 class="greeting">
+        <span class="hello">Hello</span>
+        <span class="favourite">My <em>Favourite</em></span>
+        <span class="dear">Dear</span>
+      </h1>
+      <div class="name-pill">
+        <input id="name-input" type="text" maxlength="24" required
+               placeholder="[ your name ]" aria-label="Your name" enterkeyhint="go">
+        <button class="go" type="submit" aria-label="Continue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <p class="name-error" id="name-error" role="alert"></p>
+    </form>
+    <!-- The overlays below are drawn in coordinates of a 4x zoomed crop of the face. -->
+    <svg class="elephant elephant-hello" viewBox="0 0 639 610" aria-hidden="true">
+      <defs>
+        <clipPath id="hello-l"><ellipse cx="202" cy="430" rx="78" ry="116"/></clipPath>
+        <clipPath id="hello-r"><ellipse cx="829" cy="566" rx="120" ry="133"/></clipPath>
+      </defs>
+      <image href="assets/elephant-hello.png" width="639" height="610"/>
+      <g transform="translate(80 150) scale(.25)" fill="#c7cee8">
+        <g clip-path="url(#hello-l)"><rect class="lid" x="120" y="310" width="165" height="240"/></g>
+        <g clip-path="url(#hello-r)"><rect class="lid" x="705" y="430" width="250" height="275"/></g>
+        <path class="lash" d="M134 455Q200 520 270 455"/>
+        <path class="lash" d="M718 600Q829 685 940 600"/>
+      </g>
+    </svg>
+  </main>
+
+  <!-- Page 2: the question -->
+  <main class="page page-question" id="page-question" hidden>
+    <svg class="elephant elephant-peek" id="peek" viewBox="0 0 819 998" aria-hidden="true">
+      <defs>
+        <path id="peek-eye-l" d="M194 567C190 450 210 324 270 324C315 324 326 400 325 470C323 530 312 575 301 597C270 580 235 570 194 567Z"/>
+        <path id="peek-eye-r" d="M643 672C636 560 655 376 765 376C860 376 880 470 868 560C862 620 845 670 832 704C780 675 700 662 643 672Z"/>
+        <clipPath id="peek-l"><use href="#peek-eye-l"/></clipPath>
+        <clipPath id="peek-r"><use href="#peek-eye-r"/></clipPath>
+      </defs>
+      <image href="assets/elephant-peek.png" width="819" height="998"/>
+      <g transform="translate(150 60) scale(.33333)">
+        <g clip-path="url(#peek-l)">
+          <rect x="180" y="310" width="160" height="300" fill="#fff"/>
+          <!-- irises are drawn around 0,0 and moved by script.js -->
+          <g class="iris" data-x="260" data-y="470" data-rx="38" data-ry="72" transform="translate(292 532)">
+            <ellipse cy="-18" rx="73" ry="95" fill="#cfe5ff"/><ellipse rx="56" ry="62"/><circle cx="-11" cy="-40" r="20" fill="#fff" opacity=".85"/>
+          </g>
+          <rect class="lid" x="180" y="310" width="160" height="300" fill="#c6cfe6"/>
+        </g>
+        <g clip-path="url(#peek-r)">
+          <rect x="630" y="360" width="260" height="360" fill="#fff"/>
+          <g class="iris" data-x="757" data-y="538" data-rx="66" data-ry="92" transform="translate(797 610)">
+            <ellipse cy="-20" rx="106" ry="126" fill="#cfe5ff"/><circle r="77"/><circle cx="-14" cy="-46" r="28" fill="#fff" opacity=".85"/>
+          </g>
+          <rect class="lid" x="630" y="360" width="260" height="360" fill="#c6cfe6"/>
+        </g>
+        <g fill="none" stroke="#565f6b" stroke-width="6"><use href="#peek-eye-l"/><use href="#peek-eye-r"/></g>
+      </g>
+    </svg>
+    <div class="stage">
+      <h1 class="question" id="question" tabindex="-1">
+        <svg class="arc arc-wide" viewBox="0 0 1456 260" aria-hidden="true">
+          <path id="arc-wide" d="M20 240Q728 58 1436 240"/>
+          <text><textPath href="#arc-wide" startOffset="50%"><tspan class="their-name"></tspan>, Are You Angry at Me?</textPath></text>
+        </svg>
+        <svg class="arc arc-tall" viewBox="0 0 640 300" aria-hidden="true">
+          <path id="arc-tall-1" d="M10 150Q320 50 630 150"/>
+          <path id="arc-tall-2" d="M5 262Q320 162 635 262"/>
+          <text><textPath href="#arc-tall-1" startOffset="50%"><tspan class="their-name"></tspan>,</textPath></text>
+          <text><textPath href="#arc-tall-2" startOffset="50%">Are You Angry at Me?</textPath></text>
+        </svg>
+      </h1>
+      <button class="no" id="no" type="button">no</button>
+      <button class="yes" id="yes" type="button">yes</button>
+    </div>
+  </main>
+
+  <!-- Page 3: how angry? -->
+  <main class="page page-anger" id="page-anger" hidden>
+    <svg class="elephant elephant-sit" id="sit" viewBox="0 0 577 502" aria-hidden="true">
+      <defs>
+        <clipPath id="sit-eye"><ellipse cx="284" cy="406" rx="109" ry="135"/></clipPath>
+      </defs>
+      <image href="assets/elephant-sit.png" width="577" height="502"/>
+      <g transform="translate(124 135) scale(.25)">
+        <!-- script.js draws one side of the face; the other is its mirror image -->
+        <g class="side" data-side="1"></g>
+        <g class="side" data-side="-1" transform="translate(1300 0) scale(-1 1)"></g>
+        <path class="sweat" id="sweat" d="M1165 20C1190 62 1204 80 1204 104A39 39 0 0 1 1126 104C1126 80 1140 62 1165 20Z"/>
+        <g id="tears">
+          <path class="tear" d="M225 520C242 552 252 566 252 582A27 27 0 0 1 198 582C198 566 208 552 225 520Z"/>
+          <path class="tear tear-late" d="M1075 520C1092 552 1102 566 1102 582A27 27 0 0 1 1048 582C1048 566 1058 552 1075 520Z"/>
+        </g>
+      </g>
+    </svg>
+    <div class="stage">
+      <h1 class="how-angry" id="how-angry" tabindex="-1">How angry are you?</h1>
+      <div class="meter" id="meter">
+        <div class="meter-fill"></div>
+        <div class="meter-frame"></div>
+        <output class="meter-value" id="meter-value" for="anger">100%</output>
+        <input id="anger" type="range" min="0" max="100" value="100" aria-labelledby="how-angry">
+        <svg class="sparkles sparkles-top" viewBox="0 0 58 76" aria-hidden="true"><path d="M19 0Q21 26 37 29Q21 32 19 58Q17 32 1 29Q17 26 19 0ZM47 42Q48 56 57 58Q48 60 47 75Q46 60 37 58Q46 56 47 42Z"/></svg>
+        <svg class="sparkles sparkles-bottom" viewBox="0 0 52 60" aria-hidden="true"><path d="M33 0Q35 27 51 30Q35 33 33 59Q31 33 15 30Q31 27 33 0ZM8 28Q9 40 16 41Q9 43 8 55Q7 43 0 41Q7 40 8 28Z"/></svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- Page 4: plsssss -->
+  <main class="page page-please" id="page-please" hidden>
+    <div class="stage">
+      <span class="doodle doodle-big piece" style="--x:0.2;--y:0.5;--w:24.8;--mx:-6;--my:1;--mw:46;color:#fac7cb"></span>
+      <span class="doodle doodle-small piece" style="--x:85.7;--y:1.5;--w:14.3;--mx:70;--my:5;--mw:30;color:#e2a9f0"></span>
+      <span class="doodle doodle-small piece" style="--x:58.2;--y:78.3;--w:14.4;--mx:54;--my:64;--mw:28;color:#a5b4e0"></span>
+      <span class="doodle doodle-big piece" style="--x:73.4;--y:65.5;--w:24.7;--mx:54;--my:77;--mw:48;color:#a5b4e0"></span>
+      <span class="doodle doodle-big piece" style="--x:0.5;--y:82.2;--w:14.4;--mx:2;--my:72;--mw:34;color:#a5dfc8"></span>
+      <h1 class="piece" id="please-title" tabindex="-1" aria-label="Pls don't be angry at me" style="--x:27;--y:18;--w:46;--mx:1;--my:25;--mw:98">
+        <svg class="arc arc-please" viewBox="0 0 660 120" aria-hidden="true">
+          <path id="arc-please" d="M10 92Q330 52 650 92"/>
+          <text><textPath href="#arc-please" startOffset="50%">Pls don’t be angry at me</textPath></text>
+        </svg>
+      </h1>
+      <img class="piece plsssss" src="assets/text-plsssss.svg" alt="plsssss" style="--x:33.7;--y:28.5;--w:33;--mx:8;--my:33;--mw:84">
+      <img class="piece sorry" src="assets/sorry-tag.svg" alt="SORRY (in capital letters)" style="--x:29.5;--y:53;--w:45.1;--mx:4;--my:51;--mw:94">
+    </div>
+    <div class="shower" id="shower" aria-hidden="true"></div>
+  </main>
+
+  <!-- Page 5: find the "no" -->
+  <main class="page page-convinced" id="page-convinced" hidden>
+    <div class="stage">
+      <span class="doodle doodle-small piece" style="--x:30;--y:27.2;--w:14.4;--mx:6;--my:25;--mw:34;color:#8c4ba3"></span>
+      <span class="doodle doodle-big piece" style="--x:45.1;--y:14.4;--w:24.8;--mx:41;--my:19;--mw:56;color:#8c4ba3"></span>
+      <h1 class="piece" id="convinced-title" tabindex="-1" aria-label="Are you convinced, dear?" style="--x:25;--y:47;--w:48;--mx:2;--my:42;--mw:96">
+        <svg class="arc arc-convinced" viewBox="0 0 700 170" aria-hidden="true">
+          <path id="arc-convinced" d="M6 62C150 20 210 60 300 100S560 150 694 62"/>
+          <text><textPath href="#arc-convinced" startOffset="50%">ARE YOU CONVINCED, DEAR?</textPath></text>
+        </svg>
+      </h1>
+    </div>
+    <div class="bubbles" id="bubbles"></div>
+  </main>
+
+  <!-- Page 6: still angry? -->
+  <main class="page page-sure" id="page-sure" hidden>
+    <div class="stage">
+      <h1 class="piece" id="sure-title" tabindex="-1" aria-label="Are you sure you're still angry?" style="--x:11;--y:8;--w:78;--mx:1;--my:9;--mw:98">
+        <svg class="arc arc-sure" viewBox="0 0 1136 270" aria-hidden="true">
+          <path id="arc-sure" d="M20 236Q568 -50 1116 236"/>
+          <text class="arc-shadow"><textPath href="#arc-sure" startOffset="50%">Are you sure you’re still angry?</textPath></text>
+          <text><textPath href="#arc-sure" startOffset="50%">Are you sure you’re still angry?</textPath></text>
+        </svg>
+      </h1>
+      <button class="piece tilt tilt-yes" id="sure-yes" type="button" style="--x:44.4;--y:39.8;--w:4.4;--mx:40;--my:38.5;--mw:17">yes</button>
+      <button class="piece tilt tilt-no" id="sure-no" type="button" style="--x:46.2;--y:26.6;--w:7.6;--mx:44;--my:26;--mw:26">no</button>
+      <svg class="elephant piece" data-elephant="blanket" style="--x:38.4;--y:48.7;--w:23.2;--mx:17;--my:46;--mw:66" aria-hidden="true"></svg>
+      <p class="piece note note-pink" style="--x:54.3;--y:84.5;--w:22.3;--mx:20;--my:79;--mw:66">[this is what I look like btw]</p>
+      <p class="piece note note-blue" style="--x:55;--y:88.7;--w:24.8;--mx:16;--my:84;--mw:76">[think twice before making a decision]</p>
+    </div>
+  </main>
+
+  <!-- Page 7: the song intro -->
+  <main class="page page-sing" id="page-sing" hidden>
+    <img class="stairs" src="assets/stairs.svg" alt="">
+    <div class="stage">
+      <h1 class="piece script-text" id="sing-title" tabindex="-1" style="--x:1.5;--y:17;--w:48;--mx:4;--my:16;--mw:92">ok! I’ma sing for you, so maybe it can soften your heart</h1>
+      <svg class="elephant piece" data-elephant="sing" style="--x:51.6;--y:40.3;--w:32.8;--mx:18;--my:58;--mw:64" aria-hidden="true"></svg>
+    </div>
+  </main>
+
+  <!-- Page 8: play me. The voice file goes in assets/voice.mp3 (or voice.m4a) -->
+  <main class="page page-play" id="page-play" hidden>
+    <div class="stage" id="dance-floor">
+      <svg class="elephant piece" data-elephant="hello" style="--x:10.3;--y:9.9;--w:16.7;--mx:3;--my:4;--mw:38" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="dance" style="--x:40.9;--y:2;--w:14.1;--mx:56;--my:3;--mw:36" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="bird" style="--x:72.6;--y:17.7;--w:15.7;--mx:4;--my:24;--mw:36" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="grey" style="--x:11.5;--y:65;--w:20.8;--mx:2;--my:62;--mw:42" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="bee" style="--x:54.5;--y:71;--w:16;--mx:54;--my:24;--mw:40" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="big" style="--x:74.5;--y:52.7;--w:23.7;--mx:47;--my:60;--mw:50" aria-hidden="true"></svg>
+      <button class="piece play" id="play" type="button" aria-label="Play me" style="--x:31.6;--y:42.3;--w:34.4;--mx:5;--my:43;--mw:90">
+        <img src="assets/text-play-me.svg" alt="">
+        <svg class="elephant" data-elephant="flower" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Page 9 -->
+  <main class="page page-hope" id="page-hope" hidden>
+    <div class="stage">
+      <svg class="elephant piece" data-elephant="thumb" style="--x:0.3;--y:64;--w:28.8;--mx:0;--my:69;--mw:56" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="shy" style="--x:75.8;--y:27.4;--w:23;--mx:46;--my:8;--mw:46" aria-hidden="true"></svg>
+      <h1 class="piece script-text" id="hope-title" tabindex="-1" style="--x:27;--y:25;--w:46;--mx:4;--my:34;--mw:92">hope you’re not angry at me anymore!</h1>
+    </div>
+  </main>
+
+  <!-- Page 10 -->
+  <main class="page page-lob" id="page-lob" hidden>
+    <div class="stage">
+      <svg class="elephant piece" data-elephant="lines" style="--x:36.5;--y:14;--w:27;--mx:15;--my:16;--mw:70" aria-hidden="true"></svg>
+      <h1 class="piece script-text" id="lob-title" tabindex="-1" style="--x:25;--y:61;--w:50;--mx:4;--my:56;--mw:92">I lob u!</h1>
+      <p class="piece script-text bye" id="bye" style="--x:25;--y:76;--w:50;--mx:4;--my:68;--mw:92">bye!</p>
+    </div>
+  </main>
+
+  <!-- Shared back / next buttons; script.js decides which ones each page gets -->
+  <nav class="nav" aria-label="Pages">
+    <button class="nav-button" id="back" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>back
+    </button>
+    <button class="nav-button" id="next" type="button" hidden>
+      next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
