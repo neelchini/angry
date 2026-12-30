@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 400" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="star" d="M0-12L3.6-4.4 12-3.4 5.8 2.4 7.4 10.6 0 6.6-7.4 10.6-5.8 2.4-12-3.4-3.6-4.4Z" fill="#fffdf4" stroke="#fffdf4" stroke-width="3"/>
+    <g id="ear">
+      <path d="M128 128C96 82 30 84 14 140C0 192 28 246 72 252C104 256 128 230 136 200Z" fill="#b9c9ec" stroke="#3d5488" stroke-width="4.5"/>
+      <path d="M122 146C98 112 50 112 37 152C27 192 48 230 78 232C100 233 118 214 126 194Z" fill="#f9cbdc"/>
+    </g>
+    <g id="foot">
+      <ellipse cx="143" cy="350" rx="45" ry="40" fill="#b9c9ec" stroke="#3d5488" stroke-width="4.5"/>
+      <ellipse cx="143" cy="361" rx="22" ry="18" fill="#f9cbdc"/>
+      <g fill="#fff3dc"><ellipse cx="117" cy="337" rx="8" ry="9"/><ellipse cx="135" cy="325" rx="8.500" ry="9"/><ellipse cx="155" cy="325" rx="8.500" ry="9"/><ellipse cx="171" cy="338" rx="8" ry="9"/></g>
+    </g>
+  </defs>
+  <use href="#ear" xlink:href="#ear"/>
+  <use href="#ear" xlink:href="#ear" transform="translate(440 0) scale(-1 1)"/>
+  <!-- blanket body -->
+  <path d="M112 232C84 268 64 318 62 352C62 384 104 390 220 390C336 390 378 384 378 352C376 318 356 268 328 232Z" fill="#a9d4f7" stroke="#3d74b8" stroke-width="4.500"/>
+  <!-- hood -->
+  <path d="M220 14C152 20 98 78 96 160C95 206 106 246 134 268H306C334 246 345 206 344 160C342 78 288 20 220 14Z" fill="#a9d4f7" stroke="#3d74b8" stroke-width="4.500"/>
+  <path d="M220 40C166 44 118 92 116 160C115 202 126 238 150 258H290C314 238 325 202 324 160C322 92 274 44 220 40Z" fill="#7fb8ea"/>
+  <!-- head -->
+  <path d="M220 58C166 60 126 104 125 164C125 226 164 262 220 262C276 262 315 226 315 164C314 104 274 60 220 58Z" fill="#c6d4f2" stroke="#3d5488" stroke-width="4"/>
+  <path d="M206 61C200 48 206 38 216 36C214 44 217 48 221 50C224 42 232 38 240 41C234 46 234 54 234 61" fill="#b9c9ec" stroke="#3d5488" stroke-width="4"/>
+  <!-- brows, eyes, cheeks -->
+  <g fill="none" stroke="#3d5488" stroke-width="5"><path d="M158 128Q167 117 179 119"/><path d="M282 128Q273 117 261 119"/></g>
+  <g fill="#27324f"><ellipse cx="170" cy="164" rx="16" ry="20"/><ellipse cx="270" cy="164" rx="16" ry="20"/></g>
+  <g fill="#fff"><circle cx="175" cy="156" r="6.500"/><circle cx="275" cy="156" r="6.500"/><circle cx="165" cy="173" r="3"/><circle cx="265" cy="173" r="3"/></g>
+  <g fill="#f9b9cf" opacity=".85"><ellipse cx="149" cy="196" rx="14" ry="9"/><ellipse cx="291" cy="196" rx="14" ry="9"/></g>
+  <!-- mouth and trunk -->
+  <path d="M238 222Q254 232 266 218" fill="none" stroke="#3d5488" stroke-width="4.500"/>
+  <path d="M199 168C197 200 194 226 204 246C214 266 246 266 252 246C256 230 240 222 232 232C236 212 240 192 241 168" fill="#c6d4f2" stroke="#3d5488" stroke-width="4.500"/>
+  <path d="M201 160H239V178H201Z" fill="#c6d4f2"/>
+  <g fill="none" stroke="#93a6d6" stroke-width="4"><path d="M207 190Q219 196 231 190"/><path d="M206 206Q217 212 228 206"/><path d="M208 222Q216 227 224 223"/></g>
+  <!-- blanket folded across the front -->
+  <path d="M104 262C140 276 186 288 232 330C246 344 252 366 250 389H140C84 388 62 380 62 352C64 320 82 286 104 262Z" fill="#bde0fb" stroke="#3d74b8" stroke-width="4.500"/>
+  <path d="M336 262C296 272 238 294 206 340C196 356 194 374 196 389H300C358 388 378 380 378 352C376 320 358 286 336 262Z" fill="#bde0fb" stroke="#3d74b8" stroke-width="4.500"/>
+  <use href="#star" xlink:href="#star" x="0" y="0" transform="translate(160 52) rotate(-14) scale(.6)"/>
+  <use href="#star" xlink:href="#star" transform="translate(280 52) rotate(16) scale(.6)"/>
+  <use href="#star" xlink:href="#star" transform="translate(110 132) rotate(8) scale(.45)"/>
+  <use href="#star" xlink:href="#star" transform="translate(330 132) rotate(-8) scale(.45)"/>
+  <use href="#star" xlink:href="#star" transform="translate(116 292) rotate(-10)"/>
+  <use href="#star" xlink:href="#star" transform="translate(176 302) rotate(14) scale(.7)"/>
+  <use href="#star" xlink:href="#star" transform="translate(268 300) rotate(-12) scale(.8)"/>
+  <use href="#star" xlink:href="#star" transform="translate(326 290) rotate(12)"/>
+  <use href="#star" xlink:href="#star" transform="translate(220 366) rotate(4) scale(.9)"/>
+  <use href="#foot" xlink:href="#foot"/>
+  <use href="#foot" xlink:href="#foot" transform="translate(440 0) scale(-1 1)"/>
+</svg>

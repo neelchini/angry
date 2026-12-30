@@ -114,8 +114,8 @@
       <div class="meter" id="meter">
         <div class="meter-fill"></div>
         <div class="meter-frame"></div>
-        <output class="meter-value" id="meter-value" for="anger">100%</output>
-        <input id="anger" type="range" min="0" max="100" value="100" aria-labelledby="how-angry">
+        <output class="meter-value" id="meter-value" for="anger">0%</output>
+        <input id="anger" type="range" min="0" max="100" value="0" autocomplete="off" aria-labelledby="how-angry">
         <svg class="sparkles sparkles-top" viewBox="0 0 58 76" aria-hidden="true"><path d="M19 0Q21 26 37 29Q21 32 19 58Q17 32 1 29Q17 26 19 0ZM47 42Q48 56 57 58Q48 60 47 75Q46 60 37 58Q46 56 47 42Z"/></svg>
         <svg class="sparkles sparkles-bottom" viewBox="0 0 52 60" aria-hidden="true"><path d="M33 0Q35 27 51 30Q35 33 33 59Q31 33 15 30Q31 27 33 0ZM8 28Q9 40 16 41Q9 43 8 55Q7 43 0 41Q7 40 8 28Z"/></svg>
       </div>
@@ -169,7 +169,7 @@
       </h1>
       <button class="piece tilt tilt-yes" id="sure-yes" type="button" style="--x:44.4;--y:39.8;--w:4.4;--mx:40;--my:38.5;--mw:17">yes</button>
       <button class="piece tilt tilt-no" id="sure-no" type="button" style="--x:46.2;--y:26.6;--w:7.6;--mx:44;--my:26;--mw:26">no</button>
-      <svg class="elephant piece" data-elephant="blanket" style="--x:38.4;--y:48.7;--w:23.2;--mx:17;--my:46;--mw:66" aria-hidden="true"></svg>
+      <svg class="elephant piece" data-elephant="cozy" style="--x:38.4;--y:48.7;--w:23.2;--mx:17;--my:46;--mw:66" aria-hidden="true"></svg>
       <p class="piece note note-pink" style="--x:54.3;--y:84.5;--w:22.3;--mx:20;--my:79;--mw:66">[this is what I look like btw]</p>
       <p class="piece note note-blue" style="--x:55;--y:88.7;--w:24.8;--mx:16;--my:84;--mw:76">[think twice before making a decision]</p>
     </div>
@@ -184,7 +184,7 @@
     </div>
   </main>
 
-  <!-- Page 8: play me. The voice file goes in assets/voice.mp3 (or voice.m4a) -->
+  <!-- Page 8: play me. The recording is assets/voice.m4a; lyrics and timings are in script.js -->
   <main class="page page-play" id="page-play" hidden>
     <div class="stage" id="dance-floor">
       <svg class="elephant piece" data-elephant="hello" style="--x:10.3;--y:9.9;--w:16.7;--mx:3;--my:4;--mw:38" aria-hidden="true"></svg>
@@ -197,6 +197,7 @@
         <img src="assets/text-play-me.svg" alt="">
         <svg class="elephant" data-elephant="flower" aria-hidden="true"></svg>
       </button>
+      <p class="piece script-text lyrics" id="lyrics" style="--x:30;--y:28;--w:41;--mx:3;--my:41;--mw:94"></p>
     </div>
   </main>
 
@@ -227,6 +228,13 @@
       next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   </nav>
+
+  <button class="music" id="music" type="button" aria-label="Music" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
+      <path class="music-off" d="M3 3l18 18"/>
+    </svg>
+  </button>
 
   <script src="script.js"></script>
 </body>

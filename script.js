@@ -28,6 +28,7 @@ const FOCUS = {
 // Runs each time a page opens.
 const ON_OPEN = {
   "page-question": resetYes,
+  "page-anger": () => poseFace(Number(anger.value)),
   "page-please": startShower,
   "page-convinced": startBubbles,
   "page-hope": () => later(() => goTo("page-lob"), HOPE_MS),
@@ -55,6 +56,7 @@ function showPage(id) {
   $("next").hidden = !NEXT[id];
   $(FOCUS[id]).focus();
   ON_OPEN[id]?.();
+  updateMusic();
 }
 
 function goTo(id) {
@@ -64,6 +66,31 @@ function goTo(id) {
 
 $("back").addEventListener("click", () => showPage(visited.pop()));
 $("next").addEventListener("click", () => goTo(NEXT[currentPage]));
+
+/* ---------- Cozy background music ---------- */
+
+// Browsers only allow sound after the first click or key press, so it starts then.
+// It goes quiet while the voice note plays, and when the tab is in the background.
+const music = new Audio("assets/sent-music.m4a"); // other tunes: assets/guitar-music.m4a, assets/cozy-music.m4a
+music.loop = true;
+let musicOn = true;
+let touched = false;
+
+function updateMusic() {
+  $("music").hidden = Boolean(song);
+  $("music").setAttribute("aria-pressed", musicOn);
+  if (touched && musicOn && !song && !document.hidden) music.play().catch(() => {});
+  else music.pause();
+}
+
+for (const type of ["click", "keydown"]) {
+  addEventListener(type, () => { touched = true; updateMusic(); }, { once: true });
+}
+document.addEventListener("visibilitychange", updateMusic);
+$("music").addEventListener("click", () => {
+  musicOn = !musicOn;
+  updateMusic();
+});
 
 /* ---------- Page 1: only the right names ---------- */
 
@@ -114,7 +141,7 @@ const overlaps = (a, b, gap) =>
 function pickSpot(from) {
   const { width, height } = yes.getBoundingClientRect();
   const margin = 16;
-  const obstacles = [no, $("question"), $("back")].map((el) => el.getBoundingClientRect());
+  const obstacles = [no, $("question"), $("back"), $("music")].map((el) => el.getBoundingClientRect());
   const wanted = Math.min(innerWidth, innerHeight) * 0.3;
   let best = null;
 
@@ -166,7 +193,6 @@ no.addEventListener("click", onNo);
 addEventListener("resize", sendYesHome);
 
 function onYes() {
-  poseFace(Number(anger.value));
   goTo("page-anger");
 }
 
@@ -180,8 +206,8 @@ function onNo() {
 // eyes: [x, y, half width, half height]. shut: eyes already closed, so a blink is a squeeze.
 const ELEPHANTS = {
   hello:   { file: "elephant-hello.png",   size: [639, 610], skin: "#c7cee8", ink: "#232a42", eyes: [[130.5, 257.5, 19.5, 29], [287, 291.5, 30.5, 33.5]] },
-  blanket: { file: "elephant-blanket.png", size: [800, 775], skin: "#c0c8da", ink: "#1d1512", eyes: [[266, 301, 42, 49], [486, 351, 46, 47]] },
-  sing:    { file: "elephant-sing.png",    size: [782, 800], skin: "#c0dcf6", ink: "#000", flip: true, shut: true, eyes: [[381, 199, 36, 27], [583, 199, 38, 27]] },
+  cozy:    { file: "elephant-cozy.svg",    size: [440, 400], skin: "#c6d4f2", ink: "#27324f", eyes: [[170, 164, 17.5, 21.5], [270, 164, 17.5, 21.5]] },
+  sing:    { file: "elephant-sing.png",    size: [782, 800], skin: "#c0dcf6", ink: "#000", flip: true, shut: true, eyes: [[381, 199, 36, 27], [583, 199, 38, 27]], tears: [[362, 232], [604, 232]] },
   dance:   { file: "elephant-dance.png",   size: [400, 354], skin: "#b0c4de", ink: "#000", shut: true, eyes: [[148, 64, 16, 10], [215, 85, 19, 15]] },
   big:     { file: "elephant-big.png",     size: [560, 515], skin: "#b2b9d8", ink: "#2c3357", eyes: [[149, 193, 20, 28], [281, 220, 24, 30]] },
   bird:    { file: "elephant-bird.svg",    size: [226, 182], skin: "#dedbd6", ink: "#48281c", shut: true, eyes: [[80.5, 52.5, 6.5, 6.5], [124, 63.5, 8.5, 7.5]] },
@@ -194,14 +220,18 @@ const ELEPHANTS = {
 };
 
 document.querySelectorAll("[data-elephant]").forEach((svg) => {
-  const { file, size: [w, h], skin, ink, eyes, flip, shut } = ELEPHANTS[svg.dataset.elephant];
+  const { file, size: [w, h], skin, ink, eyes, flip, shut, tears = [] } = ELEPHANTS[svg.dataset.elephant];
   const lids = eyes.map(([x, y, rx, ry]) => `
     <ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${skin}"/>
     <path d="M${x - rx * 0.8} ${y}Q${x} ${y + ry * (shut ? 0.1 : 0.8)} ${x + rx * 0.8} ${y}"
       fill="none" stroke="${ink}" stroke-width="${rx * 0.2}" stroke-linecap="round"/>`).join("");
+  // two drops per eye, taking turns
+  const drops = tears.flatMap(([x, y], eye) => [0, 1.5].map((wait) => `
+    <path class="tear tear-big" style="animation-delay:${wait + eye * 0.6}s"
+      d="M${x} ${y}c11 20 17 28 17 39a17 17 0 0 1-34 0c0-11 6-19 17-39Z"/>`)).join("");
   svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.innerHTML = `<g ${flip ? `transform="translate(${w} 0) scale(-1 1)"` : ""}>
-    <image href="assets/${file}" width="${w}" height="${h}"/><g class="lids">${lids}</g></g>`;
+    <image href="assets/${file}" width="${w}" height="${h}"/><g class="lids">${lids}</g>${drops}</g>`;
 });
 
 /* ---------- Every elephant blinks (the outline ones on pages 4 and 5 don't) ---------- */
@@ -411,24 +441,79 @@ function startBubbles() {
 /* ---------- Page 6 ---------- */
 
 $("sure-yes").addEventListener("click", () => goTo("page-sing"));
-$("sure-no").addEventListener("click", () => goTo("page-sing"));
+$("sure-no").addEventListener("click", () => goTo("page-lob")); // forgiven already!
 
 /* ---------- Page 8: play the voice, everyone dances ---------- */
 
-// Save the recording as assets/voice.mp3 (or voice.m4a) and it is used automatically.
-// Until then a little made-up music-box tune plays instead.
-const VOICE_FILES = ["assets/voice.mp3", "assets/voice.m4a"];
+// If neither file is there, a little made-up music-box tune plays instead (without lyrics).
+const VOICE_FILES = ["assets/voice.m4a", "assets/voice.mp3"];
+
+// One entry per line, made of the pieces between breaths: [starts at, ends at, words], in seconds.
+const LYRICS = [
+  [[0.5, 2.7, "Jab pyaar huaa"], [3.5, 4.7, "is pinjade se"]],
+  [[5.3, 9.2, "Tum kahane lage aazad raho"]],
+  [[9.8, 12.1, "Hum kaise bhulaaye"], [12.5, 14.0, "pyaar tera"]],
+  [[14.55, 18.9, "Tum apni jubaan se ye naa kaho"]],
+  [[19.7, 21.9, "Ab tum saa jahaan"], [22.5, 24.7, "mein koi nahin"]],
+  [[25.1, 27.0, "Hai hum to tumhaare"], [27.6, 29.2, "ho baithhe"]],
+  [[29.9, 32.5, "Tum kahate ho ke aise"]],
+  [[32.95, 37.3, "Pyaar ko bhul jaao bhul jaao"]],
+  [[38.3, 39.9, "Hum tere"], [40.4, 42.7, "pyaar mein"], [43.4, 45.0, "sara aalam"]],
+];
+
+const PINK_LINES = [4, 5]; // counted from 0
+
+// Share each piece's time between its words, longer words getting more of it.
+const TIMED_LYRICS = LYRICS.map((pieces) => {
+  const words = pieces.flatMap(([start, end, text]) => {
+    const list = text.split(" ");
+    const letters = list.join("").length;
+    let sung = 0;
+    return list.map((word) => {
+      const at = start + ((end - start) * sung) / letters;
+      sung += word.length;
+      return { word, at };
+    });
+  });
+  return { words, start: pieces[0][0], end: pieces.at(-1)[1] };
+});
+
+function followLyrics(audio, thisSong) {
+  let shown = null;
+  const step = () => {
+    if (song !== thisSong) return;
+    const now = audio.currentTime + 0.08; // a hair early feels in time
+    const line = TIMED_LYRICS.findLast((l) => l.start <= now) ?? null;
+    if (line !== shown) {
+      shown = line;
+      $("lyrics").classList.toggle("pink", PINK_LINES.includes(TIMED_LYRICS.indexOf(line)));
+      $("lyrics").replaceChildren(...(line?.words ?? []).map(({ word }) => {
+        const span = document.createElement("span");
+        span.textContent = word;
+        return span;
+      }));
+    }
+    line?.words.forEach(({ at }, i) => $("lyrics").children[i].classList.toggle("sung", at <= now));
+    const next = TIMED_LYRICS[TIMED_LYRICS.indexOf(line) + 1];
+    $("lyrics").classList.toggle("leaving", Boolean(line && next && now > next.start - 0.3 && now > line.end));
+    requestAnimationFrame(step);
+  };
+  step();
+}
+
 let song = null; // { stop } while something is playing
 
 function stopSong() {
   song?.stop();
   song = null;
   $("dance-floor").classList.remove("dancing");
+  $("lyrics").replaceChildren();
 }
 
 $("play").addEventListener("click", async () => {
   if (song) return;
   const thisSong = song = { stop() {} };
+  updateMusic();
   const finished = () => { if (song === thisSong) goTo("page-hope"); };
   const context = new AudioContext(); // must be made during the click
   thisSong.stop = () => context.close();
@@ -444,6 +529,8 @@ $("play").addEventListener("click", async () => {
     if (song !== thisSong) return audio.pause(); // they left while it was loading
     context.close();
     thisSong.stop = () => audio.pause();
+    thisSong.audio = audio;
+    followLyrics(audio, thisSong);
     $("dance-floor").classList.add("dancing");
     return;
   }
